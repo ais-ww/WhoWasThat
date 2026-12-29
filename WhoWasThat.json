@@ -1,0 +1,14 @@
+{
+  "Author": "Ais",
+  "Name": "Who Was That?",
+  "Punchline": "Always forgetting who that person in your friend list is?",
+  "Description": "Always forgetting who that person in your friend list is? See their old names.\n\nRight-click a friend and see their name history.",
+  "ApplicableVersion": "any",
+  "Tags": [
+    "friend list",
+    "name history",
+    "social"
+  ],
+  "RepoUrl": "https://github.com/ais-ww/WhoWasThat",
+  "IconUrl": "https://raw.githubusercontent.com/ais-ww/WhoWasThat/main/images/icon.png"
+}
