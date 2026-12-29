@@ -2,7 +2,7 @@
   "Author": "Ais",
   "Name": "Who Was That?",
   "Punchline": "Always forgetting who that person in your friend list is? See their old names.",
-  "Description": "Right-click a friend and see their name history.",
+  "Description": "Right-click a friend and see their name history.\n\nTracking starts automatically as soon as you install the plugin.",
   "ApplicableVersion": "any",
   "Tags": [
     "friend list",
