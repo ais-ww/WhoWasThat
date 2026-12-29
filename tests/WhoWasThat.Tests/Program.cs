@@ -43,4 +43,32 @@ Check("apostrophes in names are matched", LodestoneSearch.FindProfile(page, "O'S
 Check("nobody found gives no profile", LodestoneSearch.FindProfile(page, "Missing Person", "Phantom") is null);
 Check("the search address is escaped", LodestoneSearch.SearchUrl("Sample Person", "Phantom").EndsWith("?q=Sample%20Person&worldname=Phantom"));
 
+var waits = new List<double>();
+Task Wait(TimeSpan time)
+{
+    waits.Add(time.TotalSeconds);
+    return Task.CompletedTask;
+}
+
+var refusals = 2;
+Task<string> Busy(string url) => refusals-- > 0
+    ? Task.FromException<string>(new HttpRequestException("busy", null, System.Net.HttpStatusCode.TooManyRequests))
+    : Task.FromResult(page);
+
+Check("a busy Lodestone is asked again until it answers", (await LodestoneSearch.Resolve(Busy, Wait, "Sample Person", "Phantom")).EndsWith("/3/") && waits is [2, 4]);
+
+waits.Clear();
+refusals = 100;
+var gaveUp = false;
+try
+{
+    await LodestoneSearch.Resolve(Busy, Wait, "Sample Person", "Phantom");
+}
+catch (HttpRequestException)
+{
+    gaveUp = true;
+}
+
+Check("a Lodestone that stays busy is given up on", gaveUp && waits is [2, 4, 6]);
+
 return failures == 0 ? 0 : 1;

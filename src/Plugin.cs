@@ -44,7 +44,7 @@ public sealed class Plugin : IDalamudPlugin
 
         configuration = Configuration.Load(pluginInterface);
         lodestone = new Lodestone(log);
-        window = new HistoryWindow(configuration, WorldName, lodestone.Open);
+        window = new HistoryWindow(configuration, WorldName, lodestone.Open, pluginInterface.UiBuilder.FontAtlas);
         windows.AddWindow(window);
 
         contextMenu.OnMenuOpened += OnMenuOpened;
@@ -62,6 +62,7 @@ public sealed class Plugin : IDalamudPlugin
         pluginInterface.UiBuilder.OpenMainUi -= OpenMain;
         pluginInterface.UiBuilder.OpenConfigUi -= OpenMain;
         windows.RemoveAllWindows();
+        window.Dispose();
         lodestone.Dispose();
     }
 
